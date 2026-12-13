@@ -1,0 +1,13 @@
+[package]
+name = "feature_store_rust_kernels"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "_rust_kernels"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+numpy = "0.21"
+pyo3 = { version = "0.21", features = ["extension-module"] }
+thiserror = "1.0"
