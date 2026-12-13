@@ -1,33 +1,18 @@
 [build-system]
-requires = ["maturin>=1.5,<2.0"]
-build-backend = "maturin"
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "feature-store-skew-validator"
 version = "0.1.0"
-description = "Hybrid Rust (PyO3) and Python online/offline feature store with deterministic skew-parity validation"
-readme = "README.md"
-requires-python = ">=3.9"
+description = "High-throughput feature store and skew validator service"
+requires-python = ">=3.10"
 dependencies = [
-    "numpy>=1.24.0",
-    "pyarrow>=14.0.0",
-    "pandas>=2.0.0",
-    "pydantic>=2.0.0",
-    "pydantic-settings>=2.1.0",
-    "fastapi>=0.110.0",
-    "uvicorn>=0.27.0",
-    "psycopg[binary]>=3.1.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.7.0",
 ]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.4.0",
-    "httpx>=0.27.0",
-    "maturin>=1.5,<2.0",
-]
-
-[tool.maturin]
-manifest-path = "rust_kernels/Cargo.toml"
-python-source = "."
-module-name = "feature_store._rust_kernels"
-features = ["pyo3/extension-module"]
+[tool.setuptools.packages.find]
+include = ["feature_store*"]
